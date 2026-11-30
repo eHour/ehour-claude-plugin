@@ -43,7 +43,8 @@ From the `ehour` MCP server:
 4. **Result.** Show a short summary:
    - **Missing days:** the dates without time, or "none".
    - **Contract hours:** the tracked hours, the contract hours, and the difference, from `HOURS_CONTRACT_PROGRESS` (`tracked`, `contracted`) and `HOURS_VERSUS_CONTRACT_HOURS`.
-     When `contracted` is 0 or missing, say that eHour has no contract hours for the user and leave this line out.
+     The contract hours are the weekly contract hours of the user, or the company default when the user has none.
+     When `contracted` is 0, leave this line out.
    - **Timer:** when a timer runs, say that its time is not recorded until the user stops it.
 
    eHour counts every weekday as a working day, also a public holiday.
