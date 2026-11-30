@@ -38,7 +38,6 @@ From the `ehour` MCP server:
    - `runReport` for the same period and user, with `aggregation` set to `DAILY` and `columns` set to `HOURS_HOURS`.
      Each row is a day with time.
      The weekdays (Monday to Friday) of the period without a row are the missing days.
-     When this count and `HOURS_DAYS_MISSING` differ, trust `HOURS_DAYS_MISSING`, because it leaves out the days before the first day at work.
    - `getTimerStatus`.
 4. **Result.** Show a short summary:
    - **Missing days:** the dates without time, or "none".
