@@ -15,9 +15,9 @@ This command is an **open conversational entry point**. It does not pre-fill par
 
 From the `ehour` MCP server:
 
-- **Reading:** `listProjects`, `listClients`, `listTasks`, `getAssignments`
-- **Clients:** `createClient`, `updateClient`
-- **Projects:** `createProject`, `updateProject`
+- **Reading:** `listProjects`, `listClients`, `listTasks`, `getAssignments`, `listAssignments` (filter by user, team, or project)
+- **Clients:** `createClient`, `updateClient`, `archiveClient` (archive or restore)
+- **Projects:** `createProject`, `updateProject`, `archiveProject` (archive or restore)
 - **Tasks:** `createTask`, `updateTask`
 - **Assignments:** `assignToProject`, `assignToTask`, `updateAssignment`, `unassign`
 
