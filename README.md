@@ -13,7 +13,7 @@ Six slash commands that act as entry points into the eHour MCP server:
 - **`/ehour-projects`** — create and manage clients, projects, tasks, and assignments in bulk
 - **`/ehour-users`** — invite users, organize teams, manage memberships in bulk
 
-The slash commands do not pre-fill parameters or present menus. `/ehour-submit` is the one command with fixed steps: it checks the period, asks you to confirm and then submits. They set context for Claude and let you drive the conversation in any phrasing. Role-based access is enforced at the eHour server, not at the command level — every user sees every command, but only operations your role permits will succeed.
+The slash commands do not pre-fill parameters. `/ehour-submit` and `/ehour-review` are the two commands with fixed steps. `/ehour-submit` checks the period, asks you to confirm and then submits. `/ehour-review` lists the timesheets to review, asks what you want to do and asks you to confirm a decision on several timesheets. The other commands set context for Claude and let you drive the conversation in any phrasing. Role-based access is enforced at the eHour server, not at the command level — every user sees every command, but only operations your role permits will succeed.
 
 ## Install
 
@@ -79,7 +79,7 @@ Example prompts:
 - `/ehour-review`
 - `/ehour-review show me the timesheets of last month`
 
-You need a role that can approve or reject timesheets in eHour.
+Your company must use timesheet approval in eHour. You see only the timesheets that you can approve or reject on the Approval page.
 
 ### `/ehour-reports`
 
