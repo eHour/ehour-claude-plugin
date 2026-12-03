@@ -4,10 +4,11 @@ A Claude Code plugin that adds eHour time tracking, project management, and team
 
 ## What you get
 
-Five slash commands that act as entry points into the eHour MCP server:
+Six slash commands that act as entry points into the eHour MCP server:
 
 - **`/ehour-log`** — log time, review your timesheet, control the stopwatch timer
 - **`/ehour-submit`** — check a week for missing days and your contract hours, then submit it for approval
+- **`/ehour-review`** — review the timesheets that wait for your approval, then approve or reject them
 - **`/ehour-reports`** — hours by project, client, user or team, saved reports and who has not submitted a timesheet
 - **`/ehour-projects`** — create and manage clients, projects, tasks, and assignments in bulk
 - **`/ehour-users`** — invite users, organize teams, manage memberships in bulk
@@ -21,7 +22,7 @@ The slash commands do not pre-fill parameters or present menus. `/ehour-submit` 
 /plugin install ehour@ehour-plugins
 ```
 
-Verify that `/ehour-log`, `/ehour-submit`, `/ehour-reports`, `/ehour-projects`, and `/ehour-users` appear in your Claude Code slash-command autocomplete (type `/` and look for them). If they don't appear immediately, restart Claude Code.
+Verify that `/ehour-log`, `/ehour-submit`, `/ehour-review`, `/ehour-reports`, `/ehour-projects`, and `/ehour-users` appear in your Claude Code slash-command autocomplete (type `/` and look for them). If they don't appear immediately, restart Claude Code.
 
 ## Authentication
 
@@ -31,7 +32,7 @@ If your token expires, the next tool call will trigger the OAuth2 flow again. Yo
 
 ## Data and privacy
 
-The plugin holds no code of its own. It registers the eHour MCP server at `https://ehourapp.com/mcp` and adds five skills.
+The plugin holds no code of its own. It registers the eHour MCP server at `https://ehourapp.com/mcp` and adds six skills.
 Claude Code sends each eHour tool call, with the data that the call needs, to that server over HTTPS.
 eHour reads and writes only the data of your own eHour account, within the scopes that you approve on the consent page.
 eHour handles that data as its [privacy policy](https://ehour.com/legal/privacy-policy/) describes.
@@ -42,6 +43,7 @@ eHour handles that data as its [privacy policy](https://ehour.com/legal/privacy-
 |---|---|---|
 | `/ehour-log` | Log time and manage your timesheet | Timesheet, stopwatch timer, assignments |
 | `/ehour-submit` | Check your timesheet and submit it for approval | Missing days, contract hours, timesheet approval |
+| `/ehour-review` | Review the timesheets that wait for your approval | Timesheets to review, approve, reject |
 | `/ehour-reports` | Report on tracked time and timesheet status | Reports, saved reports, submission status |
 | `/ehour-projects` | Manage projects, clients, tasks, and assignments | Clients, projects, tasks, assignments |
 | `/ehour-users` | Manage users, teams, and memberships | Users, teams, team memberships |
@@ -67,6 +69,17 @@ Example prompts:
 - `/ehour-submit check November and submit it`
 
 Your company must use timesheet approval in eHour. eHour counts every weekday as a working day, so a public holiday without an entry shows as a missing day.
+
+### `/ehour-review`
+
+Lists the timesheets that wait for your approval, with the time tracker, the period, the hours against the contract hours, and the comment. You approve all of them, choose some, or go through them one at a time. For two or more timesheets it asks you to confirm before it changes anything. When you reject, it asks for a reason, which is optional, and never writes one for you.
+
+Example prompts:
+
+- `/ehour-review`
+- `/ehour-review show me the timesheets of last month`
+
+You need a role that can approve or reject timesheets in eHour.
 
 ### `/ehour-reports`
 
