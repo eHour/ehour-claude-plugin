@@ -34,7 +34,7 @@ jq -e '.ehour.url == "https://ehourapp.com/mcp"' "$PLUGIN_DIR/.mcp.json" >/dev/n
 pass ".mcp.json"
 
 # --- Slash command skills (lives under plugins/ehour/skills/) ---
-for skill in ehour-log ehour-submit ehour-reports ehour-projects ehour-users; do
+for skill in ehour-log ehour-submit ehour-review ehour-reports ehour-projects ehour-users; do
   f="$PLUGIN_DIR/skills/$skill/SKILL.md"
   [[ -f "$f" ]] || fail "$f missing"
   grep -q "^name: $skill$" "$f" \

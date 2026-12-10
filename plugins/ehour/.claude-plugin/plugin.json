@@ -1,7 +1,7 @@
 {
   "name": "ehour",
   "displayName": "eHour",
-  "description": "eHour time tracking, timesheet approval, reports, project management and team administration for Claude. Five slash commands (/ehour-log, /ehour-submit, /ehour-reports, /ehour-projects, /ehour-users) are open conversational entry points into the eHour MCP server.",
+  "description": "eHour time tracking, timesheet approval, reports, project management and team administration for Claude. Six slash commands (/ehour-log, /ehour-submit, /ehour-review, /ehour-reports, /ehour-projects, /ehour-users) are open conversational entry points into the eHour MCP server.",
   "version": "0.3.0",
   "author": {
     "name": "eHour",
