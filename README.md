@@ -4,13 +4,15 @@ A Claude Code plugin that adds eHour time tracking, project management, and team
 
 ## What you get
 
-Three slash commands that act as open conversational entry points into the eHour MCP server:
+Five slash commands that act as entry points into the eHour MCP server:
 
 - **`/ehour-log`** — log time, review your timesheet, control the stopwatch timer
+- **`/ehour-submit`** — check a week for missing days and your contract hours, then submit it for approval
+- **`/ehour-reports`** — hours by project, client, user or team, saved reports and who has not submitted a timesheet
 - **`/ehour-projects`** — create and manage clients, projects, tasks, and assignments in bulk
 - **`/ehour-users`** — invite users, organize teams, manage memberships in bulk
 
-The slash commands do not pre-fill parameters or present menus. They set context for Claude and let you drive the conversation in any phrasing. Role-based access is enforced at the eHour server, not at the command level — every user sees every command, but only operations your role permits will succeed.
+The slash commands do not pre-fill parameters or present menus. `/ehour-submit` is the one command with fixed steps: it checks the period, asks you to confirm and then submits. They set context for Claude and let you drive the conversation in any phrasing. Role-based access is enforced at the eHour server, not at the command level — every user sees every command, but only operations your role permits will succeed.
 
 ## Install
 
@@ -19,7 +21,7 @@ The slash commands do not pre-fill parameters or present menus. They set context
 /plugin install ehour@ehour-plugins
 ```
 
-Verify that `/ehour-log`, `/ehour-projects`, and `/ehour-users` appear in your Claude Code slash-command autocomplete (type `/` and look for them). If they don't appear immediately, restart Claude Code.
+Verify that `/ehour-log`, `/ehour-submit`, `/ehour-reports`, `/ehour-projects`, and `/ehour-users` appear in your Claude Code slash-command autocomplete (type `/` and look for them). If they don't appear immediately, restart Claude Code.
 
 ## Authentication
 
@@ -29,7 +31,7 @@ If your token expires, the next tool call will trigger the OAuth2 flow again. Yo
 
 ## Data and privacy
 
-The plugin holds no code of its own. It registers the eHour MCP server at `https://ehourapp.com/mcp` and adds three skills.
+The plugin holds no code of its own. It registers the eHour MCP server at `https://ehourapp.com/mcp` and adds five skills.
 Claude Code sends each eHour tool call, with the data that the call needs, to that server over HTTPS.
 eHour reads and writes only the data of your own eHour account, within the scopes that you approve on the consent page.
 eHour handles that data as its [privacy policy](https://ehour.com/legal/privacy-policy/) describes.
@@ -39,6 +41,8 @@ eHour handles that data as its [privacy policy](https://ehour.com/legal/privacy-
 | Command | Description | Domain |
 |---|---|---|
 | `/ehour-log` | Log time and manage your timesheet | Timesheet, stopwatch timer, assignments |
+| `/ehour-submit` | Check your timesheet and submit it for approval | Missing days, contract hours, timesheet approval |
+| `/ehour-reports` | Report on tracked time and timesheet status | Reports, saved reports, submission status |
 | `/ehour-projects` | Manage projects, clients, tasks, and assignments | Clients, projects, tasks, assignments |
 | `/ehour-users` | Manage users, teams, and memberships | Users, teams, team memberships |
 
@@ -52,6 +56,29 @@ Example prompts:
 - `/ehour-log log 3 hours on the API refactor`
 - `/ehour-log start a timer for project X`
 - `/ehour-log stop the timer and log it`
+
+### `/ehour-submit`
+
+Checks a period of your own timesheet before you submit it for approval. It lists the weekdays without time, compares your tracked hours with your contract hours and warns about a timer that still runs. It can log the missing time with you, and it submits only after you confirm.
+
+Example prompts:
+
+- `/ehour-submit last week`
+- `/ehour-submit check November and submit it`
+
+Your company must use timesheet approval in eHour. eHour counts every weekday as a working day, so a public holiday without an entry shows as a missing day.
+
+### `/ehour-reports`
+
+Entry point for reports on tracked time. Ask for hours by project, client, user or team, run a saved report by name, or find out who has not submitted a timesheet.
+
+Example prompts:
+
+- `/ehour-reports how many billable hours did we track for Acme last month, by project?`
+- `/ehour-reports run the Missing Timesheets report`
+- `/ehour-reports who has not submitted their timesheet for last week?`
+
+You see the hours that your role allows: your own hours, or the hours of the users and projects that you manage.
 
 ### `/ehour-projects`
 
@@ -77,7 +104,7 @@ Example prompts:
 - `/ehour-users list everyone on my team`
 - `/ehour-users archive inactive contractors`
 
-Requires roles that grant `ehour:users:write` scope (Admin, Manager, Team Manager, or Line Manager).
+Creating, changing or archiving a user requires the Admin or Manager role. A Team Manager can change the teams that they manage and their members.
 
 ## Troubleshooting
 
