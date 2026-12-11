@@ -7,8 +7,12 @@
     "name": "eHour",
     "email": "info@ehourapp.com"
   },
-  "homepage": "https://ehourapp.com",
+  "homepage": "https://ehour.com",
+  "repository": "https://github.com/eHour/ehour-claude-plugin",
+  "documentationUrl": "https://help.ehour.com/article/138-connecting-ai-assistants",
+  "supportUrl": "https://help.ehour.com",
   "license": "MIT",
   "privacyPolicyUrl": "https://ehour.com/legal/privacy-policy/",
+  "termsOfServiceUrl": "https://ehour.com/legal/terms-and-conditions/",
   "icon": ".claude-plugin/icon.png"
 }
