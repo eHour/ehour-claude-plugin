@@ -18,17 +18,17 @@ The slash commands do not pre-fill parameters. `/ehour-submit` and `/ehour-revie
 ## Install
 
 ```
-/plugin marketplace add github:eHour/ehour-claude-plugin
+/plugin marketplace add eHour/ehour-claude-plugin
 /plugin install ehour@ehour-plugins
 ```
 
-Verify that `/ehour-log`, `/ehour-submit`, `/ehour-review`, `/ehour-reports`, `/ehour-projects`, and `/ehour-users` appear in your Claude Code slash-command autocomplete (type `/` and look for them). If they don't appear immediately, restart Claude Code.
+Verify that the six commands appear in your Claude Code slash-command autocomplete: type `/ehour` and look for them. Claude Code shows each one with the plugin name in front, for example `/ehour:ehour-log`. If they don't appear immediately, restart Claude Code.
 
 ## Authentication
 
-The first time Claude Code calls an eHour MCP tool, your browser will open to eHour's OAuth2 consent screen. Sign in, approve the requested scopes, and Claude Code will store an access token automatically. Subsequent invocations reuse the token until it expires.
+The plugin adds the eHour MCP server as `plugin:ehour:ehour`. Run `/mcp`, select `plugin:ehour:ehour` and choose **Authenticate**. Your browser opens eHour's OAuth2 consent screen. Sign in, approve the requested scopes, and Claude Code stores an access token. Later sessions reuse the token until it expires.
 
-If your token expires, the next tool call will trigger the OAuth2 flow again. You do not need to re-install the plugin.
+If your token expires, authenticate again from `/mcp`. You do not need to re-install the plugin.
 
 ## Data and privacy
 
