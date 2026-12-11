@@ -12,6 +12,7 @@
       "description": "eHour time tracking, timesheet approval, reports, project management and team administration via natural language. Adds six slash commands (/ehour-log, /ehour-submit, /ehour-review, /ehour-reports, /ehour-projects, /ehour-users) and registers the eHour MCP server.",
       "source": "./plugins/ehour",
       "category": "productivity",
+      "keywords": ["time tracking", "timesheets", "timesheet approval", "timer", "reports", "billable hours", "project management", "team management", "ehour"],
       "homepage": "https://ehour.com",
       "author": {
         "name": "eHour",
