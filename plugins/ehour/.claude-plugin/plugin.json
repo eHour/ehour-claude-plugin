@@ -12,6 +12,7 @@
   "documentationUrl": "https://help.ehour.com/article/169-ehour-plugin-for-claude",
   "supportUrl": "https://help.ehour.com",
   "license": "MIT",
+  "keywords": ["time tracking", "timesheets", "timesheet approval", "timer", "reports", "billable hours", "project management", "team management", "ehour"],
   "privacyPolicyUrl": "https://ehour.com/legal/privacy-policy/",
   "termsOfServiceUrl": "https://ehour.com/legal/terms-and-conditions/",
   "icon": ".claude-plugin/icon.png"
